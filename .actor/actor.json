@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "seo-pseo-architecture-template-mapper",
+    "title": "Competitor Programmatic SEO (pSEO) Architecture & Template Mapper",
+    "description": "Reverse-engineer competitor programmatic SEO (pSEO) playbooks in seconds. Auto-discovers XML sitemaps, clusters thousands of URLs into scalable page families (/integrations/, /vs/, /templates/, /glossary/), samples representative pages to infer Title/H1 formulas, repeating H2 skeletons, Schema.org types & word depth, and outputs an interactive HTML/PDF dashboard.",
+    "version": "0.1",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

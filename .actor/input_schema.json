@@ -1,0 +1,88 @@
+{
+    "title": "Competitor Programmatic SEO (pSEO) Architecture & Template Mapper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "targetDomain": {
+            "title": "Your Domain or Sitemap URL (Optional)",
+            "type": "string",
+            "description": "Your own website domain or XML sitemap URL to compare against competitors and pinpoint unexploited pSEO page families. Leave empty for pure Competitor Teardown Mode.",
+            "editor": "textfield"
+        },
+        "competitorDomains": {
+            "title": "Competitor Domains or Sitemap URLs",
+            "type": "array",
+            "description": "List of 1 to 6 competitor domains (e.g. 'https://competitor.com') or direct XML sitemap URLs to reverse-engineer.",
+            "editor": "stringList",
+            "minItems": 1,
+            "maxItems": 6,
+            "prefill": [
+                "https://moz.com/sitemap.xml",
+                "https://yoast.com/sitemap_index.xml"
+            ]
+        },
+        "maxUrlsPerDomain": {
+            "title": "Max Sitemap URLs per Domain",
+            "type": "integer",
+            "description": "Maximum number of sitemap URLs to ingest per domain for URL pattern clustering (pure XML parsing, very fast).",
+            "default": 1500,
+            "minimum": 50,
+            "maximum": 5000
+        },
+        "minFamilySize": {
+            "title": "Min URLs per pSEO Page Family",
+            "type": "integer",
+            "description": "Minimum number of URLs matching a path/slug pattern to qualify as a scalable pSEO family.",
+            "default": 5,
+            "minimum": 2,
+            "maximum": 100
+        },
+        "samplesPerFamily": {
+            "title": "Sample Pages per Top Family",
+            "type": "integer",
+            "description": "Number of representative pages to fetch per top competitor pSEO family to infer Title/H1 formulas, H2 skeletons, and Schema types.",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 4
+        },
+        "maxSamplePagesTotal": {
+            "title": "Max Total Sampled Pages",
+            "type": "integer",
+            "description": "Hard cap on total HTML pages fetched across all domains to keep runs fast and PPE costs predictable.",
+            "default": 12,
+            "minimum": 0,
+            "maximum": 30
+        },
+        "includeFamilyDetails": {
+            "title": "Include Detailed Family Rows in Dataset",
+            "type": "boolean",
+            "description": "Push individual detected pSEO page family rows alongside the top-level summary record.",
+            "default": true
+        },
+        "includeMarkdownBrief": {
+            "title": "Generate Markdown pSEO Teardown Brief",
+            "type": "boolean",
+            "description": "Save a clean Markdown pSEO architecture teardown to Key-Value Store (PSEO_ARCHITECTURE_BRIEF.md).",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent Requests",
+            "type": "integer",
+            "description": "Maximum concurrent HTTP requests for sitemaps and template samples.",
+            "default": 6,
+            "minimum": 1,
+            "maximum": 15
+        },
+        "timeoutSeconds": {
+            "title": "Request Timeout (Seconds)",
+            "type": "integer",
+            "description": "Per-request HTTP timeout in seconds.",
+            "default": 20,
+            "minimum": 5,
+            "maximum": 60
+        }
+    },
+    "required": [
+        "competitorDomains"
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "recordType",
+                    "role",
+                    "domain",
+                    "archetype",
+                    "urlPattern",
+                    "urlCount",
+                    "shareOfSitePct",
+                    "pseoConfidence",
+                    "inferredTitleFormula",
+                    "avgWordCount",
+                    "schemaTypes",
+                    "templateQuality"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "recordType": { "label": "Type", "format": "text" },
+                    "role": { "label": "Role", "format": "text" },
+                    "domain": { "label": "Domain", "format": "text" },
+                    "archetype": { "label": "pSEO Archetype", "format": "text" },
+                    "urlPattern": { "label": "URL Pattern", "format": "text" },
+                    "urlCount": { "label": "Pages", "format": "number" },
+                    "shareOfSitePct": { "label": "Site Share %", "format": "number" },
+                    "pseoConfidence": { "label": "pSEO Score", "format": "number" },
+                    "inferredTitleFormula": { "label": "Title Formula", "format": "text" },
+                    "avgWordCount": { "label": "Avg Words", "format": "number" },
+                    "schemaTypes": { "label": "Schemas", "format": "array" },
+                    "templateQuality": { "label": "Template Quality", "format": "text" }
+                }
+            }
+        }
+    }
+}

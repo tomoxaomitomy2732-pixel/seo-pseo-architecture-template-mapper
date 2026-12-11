@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Competitor pSEO Architecture & Template Mapper Output",
+    "properties": {
+        "visualReport": {
+            "type": "string",
+            "title": "Visual pSEO Architecture Dashboard (Interactive HTML / Print PDF)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PSEO_ARCHITECTURE_REPORT.html"
+        },
+        "dataset": {
+            "type": "string",
+            "title": "Structured JSON Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "reportJson": {
+            "type": "string",
+            "title": "Full pSEO Teardown Report (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PSEO_ARCHITECTURE_REPORT.json"
+        },
+        "markdownBrief": {
+            "type": "string",
+            "title": "pSEO Playbook & Opportunity Brief (Markdown)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/PSEO_ARCHITECTURE_BRIEF.md"
+        }
+    }
+}

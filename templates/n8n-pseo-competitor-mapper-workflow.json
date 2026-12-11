@@ -1,0 +1,82 @@
+{
+  "name": "Competitor Programmatic SEO (pSEO) Architecture Radar (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Competitor pSEO Architecture Teardown",
+        "formDescription": "Enter your domain (optional) and competitor domains or XML sitemaps to reverse-engineer their programmatic SEO templates.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your Domain (optional)",
+              "placeholder": "https://yourdomain.com"
+            },
+            {
+              "fieldLabel": "Competitor Domains or Sitemaps (one per line)",
+              "fieldType": "textarea",
+              "placeholder": "https://moz.com/sitemap.xml\nhttps://yoast.com/sitemap_index.xml",
+              "requiredField": true
+            }
+          ]
+        }
+      },
+      "id": "form-1",
+      "name": "pSEO Research Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const target = ($json['Your Domain (optional)'] || '').trim();\nconst comps = ($json['Competitor Domains or Sitemaps (one per line)'] || '').split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);\nreturn [{ json: { targetDomain: target || null, competitorDomains: comps, maxUrlsPerDomain: 1500, samplesPerFamily: 2, maxSamplePagesTotal: 12, includeFamilyDetails: false, includeMarkdownBrief: true } }];"
+      },
+      "id": "prep-2",
+      "name": "Build Apify Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shui000~seo-pseo-architecture-template-mapper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "apify-3",
+      "name": "Run pSEO Architecture Mapper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = Array.isArray($json) ? $json[0] : $json;\nconst topGaps = (report.archetypeOpportunities || []).slice(0, 5)\n  .map(op => `- [${op.gapStatus}] ${op.archetype}: ${op.totalCompetitorPages} comp pages vs ${op.targetPages} yours (${op.sampleTitleFormula || 'see report'})`);\nreturn [{ json: { summary: topGaps.join('\\n'), markdownBrief: report.markdownBrief || '', report } }];"
+      },
+      "id": "format-4",
+      "name": "Format pSEO Playbook Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "pSEO Research Form": { "main": [[{ "node": "Build Apify Input", "type": "main", "index": 0 }]] },
+    "Build Apify Input": { "main": [[{ "node": "Run pSEO Architecture Mapper", "type": "main", "index": 0 }]] },
+    "Run pSEO Architecture Mapper": { "main": [[{ "node": "Format pSEO Playbook Summary", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
