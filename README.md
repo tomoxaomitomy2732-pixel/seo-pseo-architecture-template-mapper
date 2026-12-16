@@ -1,31 +1,22 @@
-# Competitor Programmatic SEO (pSEO) Architecture & Template Mapper
+# Sitemap Analyzer & Programmatic SEO Template Mapper
 
-**Reverse-engineer your competitors' entire programmatic SEO (pSEO) strategy in seconds — without crawling thousands of pages or spinning up heavy browsers.**
+**Which page formats does a competitor repeat?** Group sitemap URLs into families, then inspect a sample of each family for recurring title and heading patterns. Use the results to decide which templates deserve a closer look.
 
-Built for **SEO strategists, SaaS growth teams, pSEO builders, n8n/Make workflows, and AI Agents (MCP-ready)**. Pass 1–6 competitor domains or XML sitemaps (plus your optional target domain) to automatically cluster thousands of URLs into scalable page families, reverse-engineer their Title/H1 formulas and repeating H2 skeletons, and get an executive **Visual HTML/PDF Dashboard** + structured **JSON Dataset**.
+[Run on Apify](https://apify.com/shui000/seo-pseo-architecture-template-mapper) · [View sample output](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/pseo_architecture-result.json) · [Copy sample input](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/pseo_architecture-input.json)
 
-![Competitor pSEO Architecture & Template Dashboard Preview](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-pseo-architecture-template-mapper/main/assets/report-preview.png)
+## What a saved run found
 
----
+A saved run grouped **3,000 sitemap URLs into 21 families** across Moz and Yoast. It sampled 12 pages. One Moz pattern, `/blog/how-to-{action}`, matched 78 URLs. Review actual examples before assuming they use the same template.
 
-## What This Actor Uncovers Automatically
+![Example dashboard for Sitemap Analyzer & Programmatic SEO Template Mapper](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-pseo-architecture-template-mapper/main/assets/report-preview.png)
 
-1. **Automatic Sitemap & URL Pattern Clustering (Zero Browser Overhead)**
-   - Reads `/robots.txt`, `/sitemap_index.xml`, `/sitemap.xml`, and `.xml.gz` files to ingest up to **5,000 URLs per domain** in seconds.
-   - Automatically clusters URLs into scalable pSEO page families (`/integrations/{slug}`, `/compare/{a}-vs-{b}`, `/alternatives/{brand}-alternatives`, `/templates/{slug}`, `/glossary/{term}`, `/tools/{topic}-tool`, `/learn/seo/{slug}`).
-   - Classifies each family into business **pSEO Archetypes**, computes a **0–100 pSEO Confidence Score**, and tracks 90-day / 365-day publishing velocity from `<lastmod>`.
-2. **Smart Template Sampling & Formula Reverse-Engineering**
-   - Fetches only 2–4 representative pages per top pSEO family (keeping runtime fast and compute tiny) to infer:
-     - **Dynamic Title & H1 Formulas** (e.g., `"What Is {Variable}? - Brand"`, `"{Variable} vs {Variable}: Pricing & Features"`)
-     - **Repeating H2 Section Skeletons**
-     - **Schema.org JSON-LD Types**, average word depth, lists/tables, internal links, and **Template Quality Verdict** (`High-Depth pSEO`, `Standard Template`, or `Thin-Risk Template` — ideal targets to outrank!).
-3. **Cross-Competitor Opportunity Gap Matrix**
-   - **Gap Analysis Mode** (`targetDomain` + `competitorDomains`): Pinpoints `UNEXPLOITED_GAP` and `UNDERINVESTED` pSEO archetypes where competitors operate hundreds of pages and your domain has zero.
-   - **Competitor Teardown Mode** (`competitorDomains` only): Maps every competitor's pSEO footprint and top scalable blueprints.
+## Try the example
 
----
+1. In Apify, open **Input** and switch to JSON. Paste the example below.
+2. Check the pricing and set a spending limit before starting. Live results depend on which public pages respond.
+3. Inspect `topCompetitorFamilies` in the summary. Compare the pattern, URL count and inferred title formula. Use the visual report to share your findings.
 
-## Input Example
+**Example cost** — 2 mapped domains × $0.02 + 12 sampled pages × $0.005 = **$0.10**. This assumes the listed events complete. See the Pricing tab for current rates.
 
 ```json
 {
@@ -34,33 +25,26 @@ Built for **SEO strategists, SaaS growth teams, pSEO builders, n8n/Make workflow
     "https://yoast.com/sitemap_index.xml"
   ],
   "maxUrlsPerDomain": 1500,
-  "minFamilySize": 5,
-  "samplesPerFamily": 2,
   "maxSamplePagesTotal": 12,
-  "includeFamilyDetails": true,
-  "includeMarkdownBrief": true
+  "includeFamilyDetails": true
 }
 ```
 
----
+## Read the output
 
-## Output Formats
+| File or view | When to use it |
+| --- | --- |
+| `PSEO_ARCHITECTURE_REPORT.html` | Review the dashboard or print it to PDF. |
+| `PSEO_ARCHITECTURE_BRIEF.md` | Share the findings with an editor when brief generation is enabled. |
+| `PSEO_ARCHITECTURE_REPORT.json` | Inspect the full structured report. |
+| Dataset | Export rows to CSV or JSON for further analysis. |
 
-1. **`PSEO_ARCHITECTURE_REPORT.html` (Visual Dashboard / Print PDF)**: Inline SVG archetype scale chart, Domain Footprint table, Opportunity Gap Matrix, and Reverse-Engineered Template Blueprint Cards.
-2. **Default Dataset (JSON / CSV / Excel)**: Top-level summary record + individual `family` rows with `urlPattern`, `archetype`, `urlCount`, `pseoConfidence`, `inferredTitleFormula`, `repeatingH2Skeleton`, `avgWordCount`, and `schemaTypes`.
-3. **`PSEO_ARCHITECTURE_BRIEF.md` & `PSEO_ARCHITECTURE_REPORT.json`**: Ready for Notion docs, n8n workflows (`templates/n8n-pseo-competitor-mapper-workflow.json`), and MCP AI Agents.
+## Scope and limits
 
----
+Use 1–6 competitor domains or XML sitemaps. Add targetDomain to compare your site. Set maxSamplePagesTotal to 0 for sitemap grouping alone. URL counts describe the scanned portion of the sitemap. They do not measure traffic or revenue.
 
-## Complete Your 3-Step Automated SEO/GEO Suite
+The Actor reads public HTML. JavaScript-only content and blocked pages can leave gaps. Inspect failures before acting on the results.
 
-1. **Discover Scalable Templates (This Actor)**: Reverse-engineer competitor pSEO URL families, Title formulas, and unexploited archetypes.
-2. **Design Winning Page Outlines**: Feed competitor sample URLs into **[Competitor Content Gap, GEO & Link Structure Analyzer](https://apify.com/shui000/seo-geo-content-gap-analyzer)** to uncover missing H2s, Schema.org gaps, internal link hubs, and AI Search (GEO) signals.
-3. **Prevent Overlap as You Scale**: Run **[SEO Keyword Cannibalization & Content Decay Auditor](https://apify.com/shui000/seo-cannibalization-content-decay-auditor)** on your own sitemap to catch overlapping programmatic pages and aging content automatically.
+## Automate the next step
 
----
-
-## Transparent Pay-Per-Event Pricing
-
-- **`domain-mapped`** (Primary): Charged once per successfully mapped domain sitemap (unreachable domains are never charged).
-- **`template-sampled`**: Charged once per successfully fetched & reverse-engineered template sample page.
+For n8n, review the [example workflow](https://github.com/tomoxaomitomy2732-pixel/seo-pseo-architecture-template-mapper/tree/main/templates) and add your own credentials before use. Start with a manual run. The [example library](https://github.com/tomoxaomitomy2732-pixel/actor-examples) also includes offline previews for job monitoring, Shopify alerts and company research.
