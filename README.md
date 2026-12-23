@@ -4,6 +4,10 @@
 
 [Run on Apify](https://apify.com/shui000/seo-pseo-architecture-template-mapper) · [View sample output](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/pseo_architecture-result.json) · [Copy sample input](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/pseo_architecture-input.json)
 
+**Open Output → URL template inventory (CSV)** after a run. One row per URL family, largest first. Use the example URLs to verify each inferred pattern. Blank heading fields can mean no pages were sampled. The CSV uses the same analysis and adds no billing event.
+
+**Small first run** — Two mapped domains and four sample pages cost $0.06. Set maxSamplePagesTotal to 0 to group URLs only. The longer example below uses more data.
+
 ## What a saved run found
 
 A saved run grouped **3,000 sitemap URLs into 21 families** across Moz and Yoast. It sampled 12 pages. One Moz pattern, `/blog/how-to-{action}`, matched 78 URLs. Review actual examples before assuming they use the same template.
@@ -34,6 +38,7 @@ A saved run grouped **3,000 sitemap URLs into 21 families** across Moz and Yoast
 
 | File or view | When to use it |
 | --- | --- |
+| `TEMPLATE_INVENTORY.csv` | One row per URL family, largest first. Use the example URLs to verify each inferred pattern. Blank heading fields can mean no pages were sampled. |
 | `PSEO_ARCHITECTURE_REPORT.html` | Review the dashboard or print it to PDF. |
 | `PSEO_ARCHITECTURE_BRIEF.md` | Share the findings with an editor when brief generation is enabled. |
 | `PSEO_ARCHITECTURE_REPORT.json` | Inspect the full structured report. |

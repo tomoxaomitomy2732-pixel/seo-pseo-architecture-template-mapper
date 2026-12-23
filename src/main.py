@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from .models import ActorInput
 from .pipeline import run_pseo_pipeline
+from .review_csv import review_csv
 
 # Pay-per-event names (configure matching prices in Apify Console -> Publication -> Monetization)
 EVENT_DOMAIN_MAPPED = "domain-mapped"
@@ -54,6 +55,11 @@ async def main() -> None:
 
         summary_dict = result.report.model_dump(by_alias=True, exclude_none=False)
         await Actor.push_data(summary_dict)
+        await Actor.set_value(
+            "TEMPLATE_INVENTORY.csv",
+            review_csv([f.model_dump(by_alias=True) for f in result.families]),
+            content_type="text/csv; charset=utf-8",
+        )
 
         if actor_input.include_family_details and result.families:
             await Actor.push_data([f.model_dump(by_alias=True) for f in result.families])

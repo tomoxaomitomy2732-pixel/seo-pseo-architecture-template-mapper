@@ -96,3 +96,18 @@ async def test_full_pseo_gap_pipeline_and_reports() -> None:
     assert "<!doctype html>" in result.html_report
     assert "Reverse-Engineered Competitor Template Blueprints" in result.html_report
     assert "<svg" in result.html_report
+
+    import csv
+    import io
+    from src.review_csv import review_csv
+    data = review_csv([f.model_dump(by_alias=True) for f in result.families]).decode("utf-8-sig")
+    rows = list(csv.reader(io.StringIO(data)))
+    assert len(rows) > 1
+    assert all(len(row) == len(rows[0]) for row in rows)
+
+
+def test_safe_spreadsheet_text():
+    from src.review_csv import cell
+    assert cell(" =1") == "' =1"
+    assert cell(["a","b"]) == "a | b"
+    assert cell(0) == 0

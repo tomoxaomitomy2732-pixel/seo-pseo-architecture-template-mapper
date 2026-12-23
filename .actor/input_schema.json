@@ -51,7 +51,8 @@
             "description": "Hard cap on total HTML pages fetched across all domains to keep runs fast and PPE costs predictable.",
             "default": 12,
             "minimum": 0,
-            "maximum": 30
+            "maximum": 30,
+            "prefill": 4
         },
         "includeFamilyDetails": {
             "title": "Include Detailed Family Rows in Dataset",

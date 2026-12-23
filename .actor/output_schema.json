@@ -2,6 +2,11 @@
     "actorOutputSchemaVersion": 1,
     "title": "Competitor pSEO Architecture & Template Mapper Output",
     "properties": {
+        "reviewCsv": {
+            "type": "string",
+            "title": "URL template inventory (CSV)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/TEMPLATE_INVENTORY.csv"
+        },
         "visualReport": {
             "type": "string",
             "title": "Visual pSEO Architecture Dashboard (Interactive HTML / Print PDF)",
